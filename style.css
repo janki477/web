@@ -1,0 +1,546 @@
+/* ------------------------------------------------ */
+/* 1. الإعدادات الأساسية (Reset & Variables) */
+/* ------------------------------------------------ */
+
+:root {
+    /* ألوان رئيسية تتناسب مع هوية الأمن السيبراني */
+    --primary-color: #0d1117; /* خلفية داكنة (Dark Mode) */
+    --secondary-color: #161b22; /* خلفية ثانوية للبطاقات */
+    --text-color: #c9d1d9; /* نص فاتح */
+    --highlight-color: #ffaa00; /* لون التظليل الذهبي/الكهرماني (للتفاعل) */
+    --accent-color: #238636; /* لون مميز/أخضر تقني */
+    --code-color: #58a6ff; /* أزرق فاتح/لون الأكواد */
+
+    /* الخطوط */
+    --font-primary: 'Cairo', sans-serif;
+    --font-code: 'Source Code Pro', monospace;
+}
+
+/* إعادة تعيين بسيطة لجميع العناصر */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    scroll-behavior: smooth; /* مهم للتفاعل: لضمان التمرير السلس */
+}
+
+/* ------------------------------------------------ */
+/* 2. الهيكل العام والحاويات (Layout & Containers) */
+/* ------------------------------------------------ */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+section {
+    padding: 100px 0;
+    min-height: 100vh; /* لجعل كل قسم يغطي الشاشة على الأقل */
+    display: flex;
+    align-items: center;
+}
+
+/* تنسيق للغات التي تستخدم اتجاه من اليمين لليسار (RTL) */
+html[dir="rtl"] {
+    /* لا تحتاج لتعديلات واسعة هنا، فقط للتأكيد */
+}
+
+/* ------------------------------------------------ */
+/* 3. شريط التنقل (Header & Nav) */
+/* ------------------------------------------------ */
+
+header {
+    background-color: rgba(13, 17, 23, 0.95); /* خلفية شبه شفافة */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px); /* تأثير ضبابي */
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    color: var(--highlight-color);
+    font-family: var(--font-code);
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 0;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+nav a:hover {
+    color: var(--highlight-color);
+}
+
+/* التنسيق الجديد لتمييز الرابط النشط (للتفاعلية) */
+header nav a.active {
+    color: var(--highlight-color) !important; 
+    border-bottom: 2px solid var(--highlight-color);
+}
+
+.lang-switcher {
+    background: var(--secondary-color);
+    color: var(--text-color);
+    border: 1px solid var(--highlight-color);
+    padding: 5px 10px;
+    margin-left: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.lang-switcher:hover {
+    background-color: var(--highlight-color);
+    color: var(--primary-color);
+}
+
+/* ------------------------------------------------ */
+/* 4. قسم البداية (Hero Section) */
+/* ------------------------------------------------ */
+
+.hero {
+    text-align: center;
+    padding-top: 200px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.matrix-text h2 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: var(--text-color);
+    text-shadow: 0 0 5px var(--highlight-color);
+}
+
+.matrix-text p {
+    font-size: 1.5em;
+    color: var(--text-color);
+    margin-bottom: 30px;
+}
+
+.code-line {
+    font-family: var(--font-code);
+    color: var(--code-color);
+    font-size: 1.1em;
+    margin-top: 20px;
+}
+
+/* زر الـ CTA (Call to Action) */
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    margin-top: 30px;
+    transition: background-color 0.3s, transform 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-color: #31a04b; /* ظل أغمق للأخضر */
+    transform: translateY(-2px);
+}
+
+/* تأثير التوهج للزر الأبرز */
+.glow-button {
+    box-shadow: 0 0 10px var(--accent-color), 0 0 20px rgba(35, 134, 54, 0.5);
+}
+
+/* الروابط الاجتماعية */
+.social-links {
+    margin-top: 40px;
+}
+
+.social-links a {
+    color: var(--text-color);
+    font-size: 1.8em;
+    margin: 0 15px;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--highlight-color);
+    transform: scale(1.1);
+}
+
+/* ------------------------------------------------ */
+/* 5. الأقسام الفرعية (Sections) */
+/* ------------------------------------------------ */
+
+.section-title {
+    font-size: 2.5em;
+    color: var(--highlight-color);
+    margin-bottom: 50px;
+    text-align: center;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin: 10px auto 0;
+}
+
+/* ------------------------------------------------ */
+/* 6. قسم من أنا (About) */
+/* ------------------------------------------------ */
+
+.about {
+    background-color: var(--secondary-color);
+}
+
+.about-content {
+    display: flex;
+    gap: 40px;
+}
+
+.about-content .text-content {
+    flex: 2;
+}
+
+.about-content .skills-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.text-content p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+.text-content strong {
+    color: var(--highlight-color);
+}
+
+.text-content h3 {
+    color: var(--accent-color);
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.text-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.text-content ul li {
+    background-color: var(--primary-color);
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-right: 3px solid var(--highlight-color); /* لتنسيق RTL */
+}
+
+/* تعديل الحدود لـ LTR */
+html[dir="ltr"] .text-content ul li {
+    border-right: none;
+    border-left: 3px solid var(--highlight-color);
+}
+
+/* شريط المهارات (Skill Bars) */
+.skill-bar {
+    margin-bottom: 20px;
+}
+
+.skill-bar span {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.skill-bar .bar {
+    background-color: var(--primary-color);
+    height: 10px;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-bar .bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background-color: var(--accent-color);
+    width: var(--skill-level); /* يتم تعيينه عبر HTML */
+    border-radius: 5px;
+    transition: width 1s ease-out;
+}
+
+/* ------------------------------------------------ */
+/* 7. قسم الإنجازات (Achievements/Portfolio) */
+/* ------------------------------------------------ */
+
+.achievements {
+    background-color: var(--primary-color);
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.achievement-card {
+    background-color: var(--secondary-color);
+    padding: 30px;
+    border-radius: 10px;
+    border-top: 5px solid var(--highlight-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.card-icon {
+    font-size: 2em;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.achievement-card h3 {
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.achievement-card p {
+    font-size: 0.95em;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.achievement-card strong {
+    color: var(--highlight-color);
+}
+
+.read-more {
+    color: var(--highlight-color);
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: color 0.3s;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------ */
+/* 8. قسم الشهادات (Certifications) */
+/* ------------------------------------------------ */
+
+.certs {
+    background-color: var(--secondary-color);
+}
+
+.certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.cert-item {
+    background-color: var(--primary-color);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--text-color);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, transform 0.3s, border-color 0.3s;
+    border: 1px solid var(--secondary-color);
+}
+
+.cert-item:hover {
+    background-color: #24292f; /* درجة أغمق قليلاً من الأساسي */
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+}
+
+.cert-item i {
+    font-size: 2.5em;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.cert-item span {
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+/* تظليل للشهادة الأبرز */
+.highlight-cert {
+    border: 2px solid var(--highlight-color);
+    box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+}
+
+.highlight-cert i {
+    color: var(--highlight-color);
+}
+
+
+/* ------------------------------------------------ */
+/* 9. قسم التواصل (Contact) */
+/* ------------------------------------------------ */
+
+.contact {
+    text-align: center;
+    background-color: var(--primary-color);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 30px auto 0;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #30363d;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: var(--font-primary);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+
+/* ------------------------------------------------ */
+/* 10. الختام (Footer) */
+/* ------------------------------------------------ */
+
+footer {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #30363d;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* ------------------------------------------------ */
+/* 11. استجابة التصميم (Media Queries) */
+/* ------------------------------------------------ */
+
+@media (max-width: 1024px) {
+    .about-content {
+        flex-direction: column;
+    }
+    .about-content .skills-content {
+        margin-top: 40px;
+        min-width: unset;
+    }
+}
+
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav ul {
+        margin-top: 15px;
+        justify-content: center;
+    }
+    nav ul li {
+        margin: 0 10px;
+    }
+    .lang-switcher {
+        margin-left: 0;
+        margin-top: 15px;
+    }
+    .matrix-text h2 {
+        font-size: 2.2em;
+    }
+    .matrix-text p {
+        font-size: 1.2em;
+    }
+    .cta-button {
+        padding: 12px 25px;
+        font-size: 1.1em;
+    }
+    .section-title {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul {
+        flex-wrap: wrap;
+        gap: 5px 10px;
+    }
+    nav ul li {
+        margin: 0;
+    }
+    .social-links a {
+        font-size: 1.5em;
+        margin: 0 8px;
+    }
+    .hero {
+        padding-top: 150px;
+    }
+}
